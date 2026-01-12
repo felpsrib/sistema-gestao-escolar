@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Stark School System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <aside>
+        <h2>STARK SYSTEM</h2>
+        <nav>
+            <button onclick="navegar('alunos')" class="active"><span class="material-icons">school</span> Alunos</button>
+            <button onclick="navegar('professores')"><span class="material-icons">person</span> Professores</button>
+            <button onclick="navegar('cursos')"><span class="material-icons">library_books</span> Cursos & Disc.</button>
+            <button onclick="navegar('turmas')"><span class="material-icons">meeting_room</span> Turmas</button>
+            <button onclick="navegar('matriculas')"><span class="material-icons">assignment_ind</span> Matrículas</button>
+        </nav>
+    </aside>
+
+    <main>
+        <section id="alunos" class="view active">
+            <h1>Gestão de Alunos</h1>
+            <div class="form-card">
+                <h3>Formulário de Aluno</h3>
+                <input type="hidden" id="idAluno">
+                <div class="row">
+                    <input type="text" id="nomeAluno" placeholder="Nome Completo">
+                    <input type="email" id="emailAluno" placeholder="E-mail">
+                </div>
+                <div class="row">
+                    <input type="text" id="endAluno" placeholder="Endereço">
+                    <input type="text" placeholder="Matrícula Auto (6 dígitos)" disabled>
+                </div>
+                <div class="row">
+                    <button class="btn-primary" onclick="salvarAluno()" id="btnSalvarAluno">💾 Salvar Aluno</button>
+                    <button class="btn-danger" onclick="limparFormAluno()" style="width:auto;">Cancelar</button>
+                </div>
+            </div>
+            <br>
+            <input type="text" id="buscaAluno" placeholder="🔍 Buscar por nome..." onkeyup="listarAlunos()">
+            <table id="tabAlunos"><thead><tr><th>Matrícula</th><th>Nome</th><th>Email</th><th>Ações</th></tr></thead><tbody></tbody></table>
+        </section>
+
+        <section id="professores" class="view">
+            <h1>Gestão de Professores</h1>
+            <div class="form-card">
+                <h3>Formulário de Professor</h3>
+                <input type="hidden" id="idProf">
+                <div class="row">
+                    <input type="text" id="nomeProf" placeholder="Nome Completo">
+                    <input type="email" id="emailProf" placeholder="E-mail">
+                </div>
+                <div class="row">
+                    <input type="text" id="especProf" placeholder="Especialidade">
+                    <input type="text" placeholder="Matrícula Auto (6 dígitos)" disabled>
+                </div>
+                <div class="row">
+                    <button class="btn-primary" onclick="salvarProf()" id="btnSalvarProf">💾 Salvar Professor</button>
+                    <button class="btn-danger" onclick="limparFormProf()" style="width:auto;">Cancelar</button>
+                </div>
+            </div>
+            <table id="tabProf"><thead><tr><th>Matrícula</th><th>Nome</th><th>Email</th><th>Espec.</th><th>Ações</th></tr></thead><tbody></tbody></table>
+        </section>
+
+        <section id="cursos" class="view">
+            <h1>Cursos e Disciplinas</h1>
+            <div class="row">
+                <div style="flex:1; padding-right:15px; border-right:1px solid #333;">
+                    <h3>Cursos</h3>
+                    <input type="text" id="nomeCurso" placeholder="Nome do Curso">
+                    <button class="btn-primary" onclick="salvarCurso()" style="margin-top:5px">Salvar Curso</button>
+                    <table id="tabCursos" style="margin-top:10px"><thead><tr><th>Nome</th><th>Ação</th></tr></thead><tbody></tbody></table>
+                </div>
+                <div style="flex:1; padding-left:15px;">
+                    <h3>Disciplinas</h3>
+                    <select id="selCursosDisc"><option>Curso...</option></select>
+                    <input type="text" id="nomeDisc" placeholder="Nome da Disciplina">
+                    <button class="btn-primary" onclick="salvarDisc()" style="margin-top:5px">Salvar Disciplina</button>
+                    <table id="tabDisc" style="margin-top:10px"><thead><tr><th>Nome</th><th>Curso</th><th>Ação</th></tr></thead><tbody></tbody></table>
+                </div>
+            </div>
+        </section>
+
+        <section id="turmas" class="view">
+            <h1>Turmas</h1>
+            <div class="form-card">
+                <div class="row">
+                    <input type="text" id="codTurma" placeholder="Código (Ex: T01)">
+                    <input type="text" id="semestreTurma" placeholder="Semestre (Ex: 2025.1)">
+                </div>
+                <div class="row">
+                    <select id="selDiscTurma"><option>Disciplina...</option></select>
+                    <select id="selProfTurma"><option>Professor...</option></select>
+                </div>
+                <div class="row">
+                    <select id="turnoTurma">
+                        <option value="Manhã">Manhã</option>
+                        <option value="Tarde">Tarde</option>
+                    </select>
+                    <input type="number" id="capTurma" placeholder="Capacidade">
+                </div>
+                <button class="btn-primary" onclick="salvarTurma()">Criar Turma</button>
+            </div>
+            <table id="tabTurmas"><thead><tr><th>Cód</th><th>Disciplina</th><th>Prof</th><th>Ações</th></tr></thead><tbody></tbody></table>
+        </section>
+
+        <section id="matriculas" class="view">
+            <h1>Matrículas</h1>
+            <div class="form-card">
+                <div class="row">
+                    <select id="selAlunoMatricula"><option>Selecione Aluno...</option></select>
+                    <select id="selTurmaMatricula"><option>Selecione Turma...</option></select>
+                </div>
+                <button class="btn-primary" onclick="realizarMatricula()">Confirmar Matrícula</button>
+            </div>
+            <h3 style="margin-top:20px">Listas de Presença</h3>
+            <table id="tabTurmasMatricula"><thead><tr><th>Turma</th><th>Ação</th></tr></thead><tbody></tbody></table>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
