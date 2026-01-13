@@ -75,21 +75,6 @@ http://localhost:3000
 
 ---
 
-## 🔗 Estrutura Básica do Projeto
-
-```
-sistema-academico/
-│-- src/
-│   │-- controllers/
-│   │-- routes/
-│   │-- models/
-│   │-- app.js
-│-- package.json
-│-- README.md
-```
-
----
-
 ## 📌 Funcionalidades (Exemplo)
 
 * Cadastro de alunos
